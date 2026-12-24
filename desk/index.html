@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#ffffff">
+<title>冨田法律事務所 Tomita Law Office (mock-up)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/site.css"><link rel="stylesheet" href="css/desk.css">
+</head>
+<body>
+<a class="jump" href="#view" data-jump></a>
+<header class="top"></header>
+<div id="menu" class="menu"></div>
+<div id="stage" hidden><canvas aria-hidden="true"></canvas><nav class="tags"></nav></div>
+<main id="view" tabindex="-1"></main>
+<footer id="foot"></footer>
+<noscript><p style="padding:90px 24px">冨田法律事務所 Tomita Law Office, (310) 324-6890. This is a design mock-up. The official site is <a href="https://www.tomitalaw.com/">tomitalaw.com</a>.</p></noscript>
+<script>window.TL={}</script>
+<script src="js/logo.js"></script><script src="js/content.js"></script><script src="js/visas.js"></script><script src="js/library.js"></script><script src="js/words.js"></script><script src="js/words2.js"></script><script src="js/three.min.js"></script><script src="js/ink.js"></script><script src="js/things.js"></script><script src="js/desk.js"></script><script src="js/app.js"></script><script src="js/pages.js"></script>
+<script>/* the paper on the desk is printed with the web fonts, so wait for them (never longer than 2.5 seconds) */
+Promise.race([Promise.all(['500 20px "Zen Kaku Gothic New"', '700 20px "Zen Kaku Gothic New"', '500 20px Inter', '600 20px Inter'].map(f => document.fonts.load(f, '冨田ビザ旅券 L-1'))), new Promise(r => setTimeout(r, 2500))]).catch(() => {}).then(() => TL.start())</script>
+</body>
+</html>
