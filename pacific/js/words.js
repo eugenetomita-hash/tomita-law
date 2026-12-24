@@ -17,6 +17,16 @@ TL.w = {
     { t: ['事務所', 'Office'], d: ['2001年から、ロサンゼルスにあります。', 'In Los Angeles since 2001.'], a: ['#/office', '行き方を見る', 'Find us'] },
   ],
   pick: ['どのビザですか?', 'Which visa?'],
+  /* Find us. The driveway, the walk from the station and the accessible parking (it is on the sign in parking.jpg) are for the firm to confirm */
+  way: {
+    alt: ['地図。事務所はOlympic Blvd.沿いのWestside Towersにあります。Bundy Dr.とGranville Ave.の間です。', 'Map. The office is in Westside Towers on Olympic Blvd., between Bundy Dr. and Granville Ave.'],
+    google: ['Googleマップ', 'Google Maps'], copy: ['住所をコピー', 'Copy address'], copied: ['コピーしました', 'Copied'], how: ['お越しになる方法', 'How are you coming?'],
+    by: [
+      { id: 'car', t: ['お車', 'Car'], s: TL.c.access.car.map(a => [a[1], a[2]]) },
+      { id: 'train', t: ['電車', 'Train'], s: [['Metro E LineのExpo/Bundy駅で降ります。', 'Get off the Metro E Line at Expo/Bundy.'], ['Bundy Dr.を北へ進み、Olympic Blvd.を右に曲がります。', 'Walk north on Bundy Dr. Turn right on Olympic Blvd.'], ['Westside Towers-Eastの入口から、5階へお越しください。', 'Use the Westside Towers-East door and go to the 5th floor.']], n: ['駅から歩いて約5分です。', 'About a 5-minute walk.'] },
+      { id: 'free', t: ['車いす', 'Step-free'], s: [['障がい者用の駐車場は、Mississippi Ave.側にあります。', 'Accessible parking is on the Mississippi Ave. side.'], ['11835 East Towerのエレベーターで5階へお越しください。', 'Take the 11835 East Tower elevator to the 5th floor.']], n: [`お手伝いが必要なときは、お電話ください。<a href="tel:${TL.c.tel}">${TL.c.phone}</a>`, `Need a hand on the way in? Call <a href="tel:${TL.c.tel}">${TL.c.phone}</a>.`] },
+    ],
+  },
   /* the six situations on the home page and in the finder */
   ways: [
     ['l', '米国の拠点へ転勤', 'Transfer to the US office'], ['e', '日系の米国法人で働く', 'Work at a Japanese-owned US company'], ['h', '専門職として働く', 'Work as a specialist'],
