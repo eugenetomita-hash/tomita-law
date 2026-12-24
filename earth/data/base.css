@@ -1,0 +1,19 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+html[data-lang=ja] [lang=en]:not(html),html[data-lang=en] [lang=ja]:not(html){display:none}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased;line-break:strict}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+ul,ol{list-style:none}
+svg{display:block}
+.nb{white-space:nowrap}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.head{position:fixed;z-index:20;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px clamp(20px,4vw,56px)}
+.brand{display:flex;align-items:center;gap:13px;text-decoration:none;font-weight:700;font-size:16px;white-space:nowrap}
+.brand svg{height:34px;width:auto}
+.langs{display:flex;gap:18px;font-size:14px}
+.langs button{padding:8px 0;opacity:.62}
+.langs [aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:.4em;text-decoration-thickness:2px}
+.legal,.mock{font-size:13px;line-height:1.8;max-width:70ch}
+.mock{margin-top:8px}
+@media(max-width:600px){.head{padding:18px 20px}.brand{font-size:14px}.brand svg{height:28px}.langs{gap:14px;font-size:13px}}
