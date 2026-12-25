@@ -2,7 +2,9 @@
 (function () {
   const w = TL.w, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   let L = 0; try { L = localStorage.getItem('tl-lang') === 'en' ? 1 : 0; } catch (e) {}
-  const t = p => Array.isArray(p) ? p[L] : p, plain = s => s.replace(/<[^>]+>/g, '');
+  /* Japanese text gets Japanese brackets */
+  const ja = s => L || typeof s !== 'string' ? s : s.replace(/\(([^()]*[\u3040-\u30ff\u4e00-\u9fff][^()]*)\)/g, '（$1）').replace(/([\u3040-\u30ff\u4e00-\u9fff])\(([^()]*)\)/g, '$1（$2）');
+  const t = p => ja(Array.isArray(p) ? p[L] : p), plain = s => s.replace(/<[^>]+>/g, '');
   const STOPS = [[30.33, 48.15], [40.13, 35.89], [50, 32.76], [59.87, 35.89], [69.67, 48.15]], ARROW = '<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>', CHECK = '<svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.500 8.400l3 3 6-6.600"/></svg>', CROSS = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.500 3.500l9 9M12.500 3.500l-9 9"/></svg>';
   const LA = 'America/Los_Angeles', JP = 'Asia/Tokyo';
 
@@ -49,12 +51,15 @@
   /* one visa, like the data sheet of a product */
   const yr = s => t(s.n), spans = v => v.span.slice(0, 2).map(s => `<div class="span"><p><b>${t(s.name)}</b><span>${t(s.total)}</span></p><div class="track" style="--f:${s.frac || 1}">${s.segs.map((g, i) => `<i style="flex:${g.w}" class="${s.open && i === s.segs.length - 1 ? 'open' : ''}"><b>${yr(g)}</b><em>${t(g.l)}</em></i>`).join('')}</div></div>`).join('');
   function sheet(k) {
-    const v = TL.visa[k], tl = w.tiles.find(x => x[0] === k), S = w.sheet, f = v.flow[v.flow.length > 1 && k === 'e' ? 1 : 0], d = $('.sheet');
-    d.innerHTML = `<div class="xx"><button type="button" class="x" data-close aria-label="${t(w.close)}">${CROSS}</button></div><div class="hd"><img src="img/${k}.webp" width="1200" height="900" alt=""><div><p class="code">${t(v.code)}</p><h2 id="sheet-name">${t(v.name)}</h2><p>${t(v.lead)}</p></div></div>
+    const v = TL.visa[k], tl = w.tiles.find(x => x[0] === k), S = w.sheet, d = $('.sheet');
+    const flow = v.flow.map(f => `${f.t ? `<h4>${t(f.t)}</h4>` : ''}<ol class="flow">${f.s.map(s => `<li class="${s.who}"><em>${t(S.who[s.who] || ['', ''])}</em><span>${t(s.t)}</span><i>${s.time ? t(s.time) : ''}</i></li>`).join('')}</ol>`).join('');
+    const cond = a => `<ul class="cond">${a.map(c => `<li>${CHECK}<span>${t(c)}</span></li>`).join('')}</ul>`;
+    const fee = g => `<h4>${t(g.t)}</h4><table${g.cols ? ' class="duo"' : ''}>${g.cols ? `<tr><td></td>${g.cols.map(c => `<th scope="col">${t(c)}</th>`).join('')}</tr>` : ''}${g.rows.map(r => `<tr><th scope="row">${ja(r[L])}</th>${r.slice(2).map(x => `<td>${t(x)}</td>`).join('')}</tr>`).join('')}</table>`;
+    d.innerHTML = `<div class="xx"><span class="code">${t(v.code)}</span><button type="button" class="x" data-close aria-label="${t(w.close)}">${CROSS}</button></div><div class="hd"><img src="img/${k}.webp" width="1200" height="900" alt=""><div><h2 id="sheet-name">${t(v.name)}</h2><p>${t(v.lead)}</p></div></div>
       <dl class="spec">${tl[2].map(r => `<div><dt>${r[L * 2]}</dt><dd>${r[L * 2 + 1]}</dd></div>`).join('')}</dl><div class="bd">${v.span ? spans(v) : ''}
-      <h3>${t(S.cond)}</h3><ul class="cond">${v.cond.map(c => `<li>${CHECK}<span>${t(c)}</span></li>`).join('')}</ul>
-      <h3>${t(S.flow)}</h3><ol class="flow">${f.s.map(s => `<li class="${s.who}"><em>${t(S.who[s.who] || ['', ''])}</em><span>${t(s.t)}</span><i>${s.time ? t(s.time) : ''}</i></li>`).join('')}</ol>
-      <details><summary>${t(S.fees)}</summary>${v.fees.map(g => `<h4>${t(g.t)}</h4><table>${g.rows.map(r => `<tr><th>${r[L]}</th><td>${t(r[2])}</td></tr>`).join('')}</table>`).join('')}</details>
+      <h3>${t(S.cond)}</h3>${v.cond[0].items ? v.cond.map(g => `<h4>${t(g.t)}</h4>${cond(g.items)}`).join('') : cond(v.cond)}
+      <h3>${t(S.flow)}</h3>${flow}
+      <details><summary>${t(S.fees)}</summary>${v.fees.map(fee).join('')}${v.fnote ? `<ul class="note">${v.fnote.map(n => `<li>${t(n).replace(/[HL]-1B?/g, '<span class="nb">$&</span>')}</li>`).join('')}</ul>` : ''}</details>
       <details><summary>${t(S.docs)}</summary>${v.docs.map(g => `<h4>${t(g.t)}</h4><ul class="list">${g.items.map(i => `<li>${t(i)}</li>`).join('')}</ul>`).join('')}</details></div>
       <p class="end"><a class="btn dark" href="#book" data-close>${t(w.cta)}</a></p>`;
     d.showModal(); d.scrollTop = 0; $('.x', d).focus({ preventScroll: true });
