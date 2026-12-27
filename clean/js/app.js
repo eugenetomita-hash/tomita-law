@@ -3,7 +3,7 @@
   const w = TL.w, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   let L = 0; try { L = localStorage.getItem('tl-lang') === 'en' ? 1 : 0; } catch (e) {}
   /* Japanese text gets Japanese brackets */
-  const ja = s => L || typeof s !== 'string' ? s : s.replace(/\(([^()]*[\u3040-\u30ff\u4e00-\u9fff][^()]*)\)/g, '（$1）').replace(/([\u3040-\u30ff\u4e00-\u9fff])\(([^()]*)\)/g, '$1（$2）');
+  const ja = s => L || typeof s !== 'string' ? s : s.replace(/\(([^()]*[\u3040-\u30ff\u4e00-\u9fff][^()]*)\)/g, '（$1）').replace(/([\u3040-\u30ff\u4e00-\u9fff])\(([^()]*)\)/g, '$1（$2）').replace(/([\u3040-\u30ff\u4e00-\u9fff]):(?=[\u3040-\u30ff\u4e00-\u9fff])/g, '$1：');
   const t = p => ja(Array.isArray(p) ? p[L] : p), plain = s => s.replace(/<[^>]+>/g, '');
   const STOPS = [[30.33, 48.15], [40.13, 35.89], [50, 32.76], [59.87, 35.89], [69.67, 48.15]], ARROW = '<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>', CHECK = '<svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.500 8.400l3 3 6-6.600"/></svg>', CROSS = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.500 3.500l9 9M12.500 3.500l-9 9"/></svg>';
   const LA = 'America/Los_Angeles', JP = 'Asia/Tokyo';
@@ -21,11 +21,14 @@
   const head = (h, s, id = '') => `<div class="head"><h2 ${id}>${t(h)}</h2>${s ? `<p>${t(s)}</p>` : ''}</div>`;
   const process = () => `<section id="process" class="sec">${head(w.process.h, w.process.s)}<ol class="steps">${w.steps.map((s, i) => `<li id="step${i + 1}"><img src="img/s${i + 1}.webp" width="960" height="720" alt="" loading="lazy"><b>${i + 1}</b><h3>${t(s.t)}</h3><p>${t(s.d)}</p></li>`).join('')}</ol></section>`;
   const visas = () => `<section id="visas" class="sec">${head(w.visas.h, w.visas.s)}<div class="tiles">${w.tiles.map(([k, n]) => `<button type="button" class="tile" data-visa="${k}"><img src="img/${k}.webp" width="1200" height="900" alt="" loading="lazy"><span class="nm"><strong>${t(n)}</strong><em>${t(TL.visa[k].code)}</em></span><span class="go">${ARROW}</span></button>`).join('')}</div></section>`;
+  /* the dates in the sample always lie a little ahead: a briefing on a weekday, the interview a week later, never on a holiday */
+  const ahead = (n, from = new Date()) => { const d = new Date(from); d.setDate(d.getDate() + n); for (;;) { const m = d.getMonth() + 1, k = d.getDate(), x = d.getDay(); if (x === 0 || x === 6 || (m === 12 && k > 23) || (m === 1 && k < 5)) d.setDate(k + 1); else return d; } };
+  const md = d => L ? `${MON[d.getMonth()]} ${d.getDate()}` : `${d.getMonth() + 1}月${d.getDate()}日`;
   function clients() {
-    const c = w.clients, on = 3; return `<section id="clients" class="sec">${head(c.h, c.s)}<div class="screen"><div class="bar"><span class="mk">${LOGO}</span><span>${t(c.case)}</span><i class="tag">${t(w.sample)}</i></div><div class="cols">
+    const c = w.clients, on = 3, brief = ahead(3), meet = ahead(7, brief); return `<section id="clients" class="sec">${head(c.h, c.s)}<div class="screen"><div class="bar"><span class="mk">${LOGO}</span><span>${t(c.case)}</span><i class="tag">${t(w.sample)}</i></div><div class="cols">
       <div><h3>${t(c.prog)}</h3><ol class="prog">${w.steps.map((s, i) => `<li class="${i < on ? 'ok' : i === on ? 'on' : ''}"><i>${i < on ? CHECK : i + 1}</i><span>${t(s.t)}</span><em>${(L ? c.aten : c.at)[i]}</em></li>`).join('')}</ol></div>
       <div><h3>${t(c.docs)}</h3><ul class="files">${c.files.map(f => `<li class="${f[2] ? 'ok' : ''}"><span>${f[L]}</span><em>${f[2] ? CHECK : ''}${t(f[2] ? c.ok : c.wait)}</em></li>`).join('')}</ul></div>
-      <div class="next"><h3>${t(c.next)}</h3><p class="day">${t(c.day)}</p><p class="what">${t(c.what)}</p><p>${t(c.where)}</p><p class="sub">${t(c.brief)}</p></div></div></div></section>`;
+      <div class="next"><h3>${t(c.next)}</h3><p class="day">${md(meet)}</p><p class="what">${t(c.what)}</p><p>${t(c.where)}</p><p class="sub">${L ? `${md(brief)}, ${c.brief[1]}` : `${md(brief)} ${c.brief[0]}`}</p></div></div></div></section>`;
   }
   const firm = () => `<section id="firm" class="sec">${head(w.firm.h)}<div class="people">${w.firm.p.map(p => `<article><img src="img/${p[0]}.jpg" width="720" height="720" alt="${p[L + 1]}" loading="lazy"><div><h3>${p[L + 1]}</h3><p class="role">${t(p[3])}</p><dl>${p[4].map(r => `<div><dt>${r[L * 2]}</dt><dd>${r[L * 2 + 1]}</dd></div>`).join('')}</dl></div></article>`).join('')}</div></section>`;
 
@@ -33,7 +36,7 @@
   const parts = (d, z) => Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: z, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', weekday: 'short', hour: 'numeric', minute: '2-digit' }).formatToParts(d).map(x => [x.type, x.value]));
   const WD = { Sun: ['日', 'Sun', 0], Mon: ['月', 'Mon', 1], Tue: ['火', 'Tue', 2], Wed: ['水', 'Wed', 3], Thu: ['木', 'Thu', 4], Fri: ['金', 'Fri', 5], Sat: ['土', 'Sat', 6] }, MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
   const inLA = (y, m, d, h, mi) => { for (const o of [8, 7]) { const x = new Date(Date.UTC(y, m - 1, d, h + o, mi)); if (+parts(x, LA).hour === h) return x; } };
-  const dstr = p => L ? `${WD[p.weekday][1]}, ${MON[p.month - 1]} ${p.day}` : `${p.month}月${p.day}日(${WD[p.weekday][0]})`, hm = p => `${+p.hour}:${p.minute}`;
+  const dstr = p => L ? `${WD[p.weekday][1]}, ${MON[p.month - 1]} ${p.day}` : `${p.month}月${p.day}日（${WD[p.weekday][0]}）`, hm = p => `${+p.hour}:${p.minute}`;
   const B = { from: 0, day: 0, at: null };
   function days() { const o = [], n = parts(new Date(), LA); for (let i = 1; o.length < 8 && i < 40; i++) { const u = new Date(Date.UTC(+n.year, n.month - 1, +n.day + i)), wd = u.getUTCDay(), m = u.getUTCMonth() + 1, d = u.getUTCDate(); if (wd === 0 || wd === 6 || (!B.from && wd === 5) || (m === 12 && (d === 25 || d === 31)) || (m === 1 && d === 1)) continue; o.push((B.from ? [[9, 0], [10, 0], [11, 0], [13, 0], [14, 0], [15, 0], [16, 0]] : [[16, 0], [16, 30]]).map(h => inLA(u.getUTCFullYear(), m, d, ...h))); } return o; }
   function booking() {
@@ -45,7 +48,7 @@
       <button type="button" class="btn blue wide" data-send ${sel ? '' : 'disabled'}>${t(sel ? b.go : b.pick)}</button><p class="said" role="status"></p>`;
   }
   const book = () => `<section id="book" class="sec book"><div>${head(w.book.h, w.book.s)}<a class="tel" href="${w.tel}">${w.phone}</a><p class="hours">${t(w.book.hours)}<br>${t(w.book.loc)}</p></div><div class="card" id="cal">${booking()}</div></section>`;
-  const access = () => `<section id="access" class="sec">${head(w.access.h)}<div class="house"><img src="img/office.webp" width="2400" height="979" alt="${t(w.access.alt)}" loading="lazy"><span class="flag r" style="left:57.6%;--to:35%"><span>${t(w.access.room)}</span></span><span class="flag p" style="left:33.200%;--to:75.500%"><span>${t(w.access.park)}</span></span></div><div class="addr"><p>11835 W. Olympic Blvd., Suite 540E<br>Los Angeles, CA 90064</p><a class="more" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=11835+W+Olympic+Blvd+Los+Angeles+CA+90064">${t(w.access.map)}${ARROW}</a></div></section>`;
+  const access = () => `<section id="access" class="sec">${head(w.access.h)}<div class="house"><picture><source media="(max-width:760px)" srcset="img/office-phone.webp?v=3" width="1400" height="1008"><img src="img/office.webp?v=3" width="2400" height="1000" alt="${t(w.access.alt)}" loading="lazy"></picture><span class="flag r"><b>${t(w.access.room)}</b><span>${t(w.access.us)}</span></span><span class="flag p"><b>${t(w.access.park)}</b><span>${t(w.access.visit)}</span></span></div><div class="addr"><p>11835 W. Olympic Blvd., Suite 540E<br>Los Angeles, CA 90064</p><a class="more" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=11835+W+Olympic+Blvd+Los+Angeles+CA+90064">${t(w.access.map)}${ARROW}</a></div></section>`;
   const foot = () => { const f = w.foot; $('.foot').innerHTML = `<div class="in"><p><b>${t(f.firm)}</b><br>Tel <a href="${w.tel}">${w.phone}</a><br>Fax ${w.fax}</p><nav>${w.nav.map(n => `<a href="${n[0]}">${n[L + 1]}</a>`).join('')}</nav><p class="fine">${t(f.note)}<br>${t(f.mock)}<a href="https://www.tomitalaw.com/">tomitalaw.com</a>${t(f.mock2)}</p></div>`; };
 
   /* one visa, like the data sheet of a product */
@@ -53,7 +56,7 @@
   function sheet(k) {
     const v = TL.visa[k], tl = w.tiles.find(x => x[0] === k), S = w.sheet, d = $('.sheet');
     const flow = v.flow.map(f => `${f.t ? `<h4>${t(f.t)}</h4>` : ''}<ol class="flow">${f.s.map(s => `<li class="${s.who}"><em>${t(S.who[s.who] || ['', ''])}</em><span>${t(s.t)}</span><i>${s.time ? t(s.time) : ''}</i></li>`).join('')}</ol>`).join('');
-    const cond = a => `<ul class="cond">${a.map(c => `<li>${CHECK}<span>${t(c)}</span></li>`).join('')}</ul>`;
+    const cond = a => `<ul class="cond">${a.map(c => `<li>${CHECK}<span>${t(c).replace(/\d+か月(以内)?/g, '<span class="nb">$&</span>')}</span></li>`).join('')}</ul>`;
     const fee = g => `<h4>${t(g.t)}</h4><table${g.cols ? ' class="duo"' : ''}>${g.cols ? `<tr><td></td>${g.cols.map(c => `<th scope="col">${t(c)}</th>`).join('')}</tr>` : ''}${g.rows.map(r => `<tr><th scope="row">${ja(r[L])}</th>${r.slice(2).map(x => `<td>${t(x)}</td>`).join('')}</tr>`).join('')}</table>`;
     d.innerHTML = `<div class="xx"><span class="code">${t(v.code)}</span><button type="button" class="x" data-close aria-label="${t(w.close)}">${CROSS}</button></div><div class="hd"><img src="img/${k}.webp" width="1200" height="900" alt=""><div><h2 id="sheet-name">${t(v.name)}</h2><p>${t(v.lead)}</p></div></div>
       <dl class="spec">${tl[2].map(r => `<div><dt>${r[L * 2]}</dt><dd>${r[L * 2 + 1]}</dd></div>`).join('')}</dl><div class="bd">${v.span ? spans(v) : ''}
