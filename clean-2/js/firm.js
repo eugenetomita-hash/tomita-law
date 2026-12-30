@@ -50,11 +50,6 @@ Object.assign(TL.w, {
   },
   news: { h: ['お知らせ・動画・ブログ', 'News, videos and blog'], s: ['米国のビザと移民法の動きを、日本語でお伝えしています。', 'US visa and immigration news, mostly in Japanese.'], a: ['お知らせ', 'News'], b: ['動画', 'Videos (in Japanese)'], c: ['ブログ', 'Blog (in Japanese)'], all: [['pages/news.html', 'お知らせ一覧', 'All news'], ['pages/video.html', '動画一覧', 'All videos'], ['pages/blog.html', 'ブログ一覧', 'All posts']] },
   ask: { who: ['ご相談の弁護士', 'Attorney'], sum: ['ご希望の日時', 'Your preferred time'], note: ['まだ確定ではありません。メールをお送りいただくと、当事務所からお返事いたします。', 'This is not confirmed yet. Send us the email and our office will reply.'], mail: ['この内容でメールを送る', 'Email this request'], back: ['日時を選び直す', 'Choose another time'], subj: ['ご相談の予約希望', 'Consultation request'], jp: ['日本時間', 'Japan time'], la: ['ロサンゼルス時間', 'Los Angeles time'], lines: ['会社名：\nお名前：\nお電話番号：\nご相談内容：', 'Company:\nName:\nPhone:\nWhat you would like to discuss:'] },
-  way: { h: ['お越しの際のご案内', 'Finding us'], li: [
-    ['parking', ['お車の方', 'By car'], ['Olympic Blvd. の「Parking」の入口からお入りください。', 'Turn in at “Parking” on Olympic Blvd.']],
-    ['b1', ['駐車場', 'Parking'], ['地下1階（B1）の「Visitors」に駐車してください。', 'Park on B1, in “Visitors”.']],
-    ['elevator', ['エレベーター', 'Elevator'], ['「11835 East Tower」のエレベーターで5階へ。「11845 West Tower」は西側のビル専用です。', 'Take the “11835 East Tower” elevator to the 5th floor. “11845 West Tower” goes to the other building.']],
-    ['entrance', ['徒歩の方', 'On foot'], ['正門に向かって右側の「Westside Towers-East」の入口からお入りください。', 'Use the “Westside Towers-East” door, on the right as you face the main gate.']] ] },
   map: { office: [['index.html#firm', '事務所概要', 'About the firm'], ['index.html#attorneys', '弁護士', 'Attorneys'], ['index.html#access', 'アクセス', 'Location'], ['index.html#book', 'ご相談・ご予約', 'Book a consultation'], ['pages/news.html', 'お知らせ', 'News'], ['pages/video.html', '動画', 'Videos'], ['pages/blog.html', 'ブログ', 'Blog'], ['pages/glossary.html', '用語集', 'Glossary']], h: [['取扱いビザ・料金', 'Visas and fees'], ['お手続き中のお客様へ', 'For current clients'], ['事務所', 'The firm']] },
   crumb: ['ホーム', 'Home'], side: { toc: ['このページの内容', 'On this page'], ask: ['ご相談・お問い合わせ', 'Questions'], print: ['このページを印刷', 'Print this page'], rel: ['関連するページ', 'Related pages'], fee: ['弁護士料', 'Attorney fee'], pop: ['料金・必要書類・お手続きの全文を見る', 'Read the full page: fees, documents, steps'] },
 });
