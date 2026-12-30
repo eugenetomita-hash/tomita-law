@@ -1,0 +1,31 @@
+/* All the wording of the page. [Japanese, English]. Step names are the ones in Mr. Tomita's own sample; the facts are from tomitalaw.com. */
+TL.w = {
+  phone: '(310) 324-6890', tel: 'tel:+13103246890', fax: '(310) 324-6902',
+  nav: [['#process', 'お手続きの流れ', 'Process'], ['#visas', '取扱いビザ・料金', 'Visas and fees'], ['pages/clients.html', 'お手続き中のお客様へ', 'Current clients'], ['#firm', '事務所概要', 'The firm'], ['pages/news.html', 'お知らせ', 'News'], ['#access', 'アクセス', 'Location']],
+  cta: ['ご相談・ご予約', 'Book a consultation'], menu: ['メニュー', 'Menu'], close: ['閉じる', 'Close'], sample: ['画面の見本', 'Sample screen'],
+  hero: { h: ['日系企業のための<wbr>社内ビザ部門。', 'The in-house visa department <wbr>for Japanese companies.'], s: ['米国移民法を専門とする、ロサンゼルスの法律事務所です。<wbr>2001年から、就労ビザ・永住権・コンプライアンスをお手伝いしています。', 'We are a US immigration law firm in Los Angeles. <wbr>Since 2001 we have handled work visas, green cards and compliance.'], b: ['取扱いビザを見る', 'See the visas'], alt: ['東京と、太平洋と、ロサンゼルスの模型。飛行機が5つのステップを通って飛んでいます。', 'A model of Tokyo, the Pacific and Los Angeles. A plane flies along five steps.'], from: ['東京', 'TOKYO'], to: ['ロサンゼルス', 'LOS ANGELES'] },
+  process: { h: ['お手続きの流れ', 'How it works'], s: ['在東京米国大使館、または在大阪米国領事館で、ビザを申請する場合の流れです。<wbr>期間は、ビザの種類によって異なります。', 'For a visa from the US Embassy in Tokyo or the Consulate in Osaka. <wbr>The time depends on the visa.'] },
+  steps: [
+    { t: ['申請書類の作成', 'Prepare the application'], f: ['申請書類の作成', 'Application'], m: ['約1か月〜1か月半', '4 to 6 weeks'], d: ['必要書類が揃いましたら、当事務所が草案を作成いたします。', 'Once your documents are complete, we draft the application.'] },
+    { t: ['内容確認・ご署名', 'Review and sign'], d: ['草案をご確認いただき、最終版を印刷してご署名いただきます。', 'You check the draft, then print and sign the final version.'] },
+    { t: ['大使館面接の予約', 'Book the interview'], f: ['大使館面接の予約', 'Interview date'], d: ['当事務所が東京または大阪の面接を予約し、日時をお知らせします。', 'We book the interview in Tokyo or Osaka and tell you the date.'] },
+    { t: ['事前ブリーフィング', 'Briefing'], d: ['提出書類一式をお送りし、弁護士が電話で模擬面接を行います。', 'We send the full set of papers, and an attorney holds a mock interview with you by phone.'] },
+    { t: ['ビザ発給・渡米', 'Visa and travel'], m: ['許可後、通常1〜2週間', 'Usually 1 to 2 weeks'], d: ['ビザ付きパスポートが届きましたら、記載内容を確認のうえ渡米いただきます。', 'When the passport arrives, we check the details on the visa before you travel.'] },
+  ],
+  visas: { h: ['取扱いビザ・料金', 'Visas and fees'], s: ['目的からお選びください。条件、期間、料金、必要書類をご覧いただけます。', 'Choose by purpose to see who qualifies, how long it lasts, the fees and the documents.'], more: ['詳しく見る', 'Details'] },
+  tiles: [
+    ['l', ['米国の拠点へ転勤', 'Transfer to the US office'], [['滞在できる期間', '管理職 7年まで<br>スペシャリスト 5年まで', 'Time in the US', 'Manager, 7 years<br>Specialist, 5 years'], ['書類の準備', '約1か月半', 'Preparation', 'About 6 weeks'], ['弁護士料', '$4,000〜5,000', 'Attorney fee', '$4,000–5,000']]],
+    ['e', ['日系の米国法人で働く', 'Work at a Japanese-owned firm'], [['ビザの期間', '5年。更新の回数に上限なし', 'Visa', '5 years, no limit on renewals'], ['書類の準備', '1か月〜1か月半', 'Preparation', '4 to 6 weeks'], ['弁護士料', '$3,500', 'Attorney fee', '$3,500']]],
+    ['h', ['専門職として働く', 'Work as a specialist'], [['滞在できる期間', '合計6年まで', 'Time in the US', 'Six years in total'], ['抽選への登録', '$1,500', 'Lottery registration', '$1,500'], ['弁護士料', '$3,000〜4,000', 'Attorney fee', '$3,000–4,000']]],
+    ['j', ['業務研修を受ける', 'Train in the US'], [['トレーニー', '最長18か月', 'Trainee', 'Up to 18 months'], ['インターン', '最長12か月', 'Intern', 'Up to 12 months'], ['弁護士料', '$2,500〜3,000', 'Attorney fee', '$2,500–3,000']]],
+    ['b', ['出張する', 'Travel on business'], [['1回の滞在', '通常3〜6か月', 'Each stay', 'Usually 3 to 6 months'], ['書類の準備', '1か月〜1か月半', 'Preparation', '4 to 6 weeks'], ['弁護士料', '$2,500', 'Attorney fee', '$2,500']]],
+    ['g', ['永住権を取る(管理職)', 'Green card for managers'], [['期間', '期限なし', 'Time in the US', 'It does not run out'], ['対象', '国際企業の管理職', 'For', 'Multinational managers'], ['弁護士料', '$8,000', 'Attorney fee', '$8,000']]],
+  ],
+  sheet: { cond: ['条件', 'Who qualifies'], flow: ['お手続き', 'Steps'], fees: ['料金', 'Fees'], docs: ['必要書類', 'Documents'], who: { you: ['お客様', 'You'], us: ['当事務所', 'Our office'], gov: ['移民局', 'USCIS'], emb: ['大使館', 'Embassy'], spon: ['スポンサー団体', 'Sponsor'] } },
+  clients: { h: ['お手続き中のお客様へ', 'For current clients'], s: ['書類のご提出は、お客様専用ポータルで承っております。', 'You send us your documents through the client portal.'], case: ['L-1A 管理職', 'L-1A Manager'], prog: ['進み具合', 'Progress'], docs: ['書類', 'Documents'], next: ['次の予定', 'Next'], what: ['大使館面接', 'Embassy interview'], where: ['東京 米国大使館', 'US Embassy, Tokyo'], brief: ['事前ブリーフィング', 'briefing by phone'],
+    at: ['完了', '完了', '完了', '進行中', ''], aten: ['Done', 'Done', 'Done', 'Now', ''], files: [['パスポートのコピー', 'Passport copy', 1], ['レジュメ', 'Resume', 1], ['組織図', 'Organization chart', 1], ['証明写真', 'Photo', 0]], ok: ['受領', 'Received'], wait: ['お待ちしています', 'Waiting'] },
+  firm: { h: ['事務所概要', 'About the firm'], p: [['tomita', '冨田 有吾', 'Yugo Tomita', ['弁護士・代表', 'Attorney, founder'], [['1998年', 'カリフォルニア州<wbr>弁護士資格', '1998', 'Admitted in California'], ['2001年', '当事務所を開設', '2001', 'Opened this office']]], ['higa', '比嘉 恵理子', 'Eriko Higa', ['弁護士', 'Attorney'], [['学歴', 'ミシガン大学<wbr>ロースクール卒業', 'School', 'University of Michigan Law School'], ['所属', '米国移民法弁護士協会', 'Member', 'American Immigration Lawyers Association']]]] },
+  book: { h: ['ご相談・ご予約', 'Book a consultation'], s: ['日本語でも英語でも承ります。ご希望の日時をお選びいただくか、お電話ください。', 'In Japanese or English. Choose a time that suits you, or call us.'], from: [['日本から', 'From Japan'], ['米国から', 'From the US']], jp: ['東京', 'Tokyo'], la: ['ロサンゼルス', 'Los Angeles'], pick: ['日時をお選びください。', 'Choose a day and time.'], go: ['この日時を希望する', 'Request this time'], hours: ['午前9時〜午後5時（正午〜午後1時は昼休み）', '9 am to 5 pm, closed noon to 1 pm'], loc: ['ロサンゼルス時間', 'Los Angeles time'] },
+  access: { h: ['アクセス', 'Location'], room: ['5階 540E', '5th floor, 540E'], us: ['冨田法律事務所', 'Tomita Law Office'], park: ['駐車場 B1', 'Parking B1'], visit: ['「Visitors」', 'Visitors’ area'], map: ['Googleマップで開く', 'Open in Google Maps'], alt: ['事務所のあるビルの断面模型。5階と駐車場の入口が青。', 'A cut-away model of the office building, with the 5th floor and the parking entrance in blue.'] },
+  foot: { firm: ['冨田法律事務所', 'Tomita Law Office PC'], note: ['このサイトは一般情報を提供するもので、法律のアドバイスを目的とするものではありません。', 'This site gives general information, not legal advice.'], mock: ['これはデザイン案です。公式サイトは', 'This is a design mock-up. The official site is '], mock2: ['です。', '.'] },
+};
