@@ -38,6 +38,8 @@ html[lang=ja] :is(.about p,.bio p,.fnote,.sn,.know li,.facts dd,.asked p,.foot .
 /* home: booking and the way */
 .whom{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:0 0 1.25rem}.whom span{font-size:.85rem;color:var(--sub);margin-right:auto}.whom button{border:1px solid #c5cad3;border-radius:.625rem;padding:.4rem .9rem;font-weight:500;font-size:.95rem}.whom button:hover{border-color:var(--blue)}.whom [aria-pressed=true]{border-color:var(--blue);color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
 .asked h3{font-size:1.25rem;font-weight:600;outline:0}.asked dl{margin:1rem 0 1.1rem;border-top:1px solid #eceef1}.asked dl div{display:grid;grid-template-columns:9rem 1fr;gap:1rem;padding:.75rem 0;border-bottom:1px solid #eceef1}.asked dt{color:var(--sub);font-size:.92rem}.asked dd{font-weight:600}.asked p{color:var(--sub);font-size:.95rem;margin-bottom:1.25rem;text-wrap:pretty}.asked .more{margin-top:1rem}
+/* the map */
+.gmap{display:block;width:100%;height:clamp(20rem,30vw,30rem);border:0;border-radius:var(--r);background:#e6e8ec}
 .wayh{margin-top:3rem}.way{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:1rem}.way img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:.625rem}.way li:nth-child(2) img{object-position:50% 45%}.way h4{font-size:1rem;font-weight:600;margin-top:.75rem}.way p{font-size:.9rem;line-height:1.65;color:var(--sub);text-wrap:pretty}
 
 /* the visa window */
