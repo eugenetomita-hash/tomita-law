@@ -3,7 +3,7 @@
   const w = TL.w, base = TL.base || '', $ = s => document.querySelector(s);
   const to = h => h[0] === '#' ? (base ? base + 'index.html' + h : h) : !base && h.startsWith('index.html#') ? h.slice(10) : base + h;
   TL.to = to;
-  TL.lang = () => { const q = new URLSearchParams(location.search).get('lang'); if (q) return q === 'en' ? 1 : 0; try { return localStorage.getItem('tl-lang') === 'en' ? 1 : 0; } catch (e) { return 0; } };
+  TL.lang = () => { const q = new URLSearchParams(location.search).get('lang'); if (q) { const v = q === 'en' ? 1 : 0; try { localStorage.setItem('tl-lang', v ? 'en' : 'ja'); } catch (e) {} return v; } try { return localStorage.getItem('tl-lang') === 'en' ? 1 : 0; } catch (e) { return 0; } };
   TL.keep = L => { try { localStorage.setItem('tl-lang', L ? 'en' : 'ja'); } catch (e) {} const u = new URL(location.href); if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); try { history.replaceState(null, '', u); } catch (e) {} } };
   TL.top = L => { const t = p => p[L];
     $('.top').innerHTML = `<div class="in"><a class="logo" href="${base ? base + 'index.html' : '#main'}" aria-label="${t(w.foot.firm)}">${LOGO}</a><nav class="nav" aria-label="${t(w.menu)}">${w.nav.map(n => `<a href="${to(n[0])}"${TL.here && n[0].includes('/' + TL.here + '.') ? ' aria-current="page"' : ''}>${n[L + 1]}</a>`).join('')}<a class="m" href="${to('pages/glossary.html')}">${L ? 'Glossary' : '用語集'}</a><a class="m tel-m" href="${w.tel}">${w.phone}</a></nav>
